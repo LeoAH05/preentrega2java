@@ -653,3 +653,26 @@ footer a{
   height: 100%;
   object-fit: contain;
 }
+
+/* inicio genero terror */
+
+.Gterror{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    max-width: 1200px;
+}
+
+.Gficcion{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    max-width: 1200px;
+}
+
+.Gfantasia{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    max-width: 1200px;
+}

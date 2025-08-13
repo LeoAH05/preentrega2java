@@ -1,4 +1,4 @@
-let saludo = prompt("Bienvenido a Blackpool Libros, ¿cómo te llamás?");
+/* let saludo = prompt("Bienvenido a Blackpool Libros, ¿cómo te llamás?");
 console.log(saludo);
 
 let genero = prompt(
@@ -39,10 +39,10 @@ if (genero == "1" || genero == "Romance") {
   } else {
     alert("No seleccionaste ningún libro.");
   }
+ 
+ 
 
-
-
-  //alert("Te recomendamos 'Dune' de Frank Herbert.");
+  alert("Te recomendamos 'Dune' de Frank Herbert."); 
 } else if (genero == "4" || genero == "Policiales" ) {
   alert("Te recomendamos 'Ragdoll' de Daniel Cole.");
 } else if (genero == "5" || genero == "Terror") {
@@ -57,6 +57,85 @@ if (genero == "1" || genero == "Romance") {
   let reserva = prompt ("Con la compra de 'No tengas miedo' elegi otro libro del mismo autor de regalo, recomendados 1. 'El Talisman', 2. 'It', 3' Bellas durmientes, 4. 'Joyland' o elige el titulo que quieras") 
 }else {
   alert("¡No reconocimos ese género! Pero tenemos muchas opciones en la librería.");
-}
+}  */
 
 
+
+ let terror = [{nombre: "Stephen King", titulo: "It", precio: 15000},
+    {nombre: "Stephen King", titulo: "Si te gusta la oscuridad", precio: 30000},
+    {nombre: "Stephen King", titulo: "Cementerio de animales", precio: 10000},
+    {nombre: "Stephen King", titulo: "El misterio de salem lot", precio: 10000},
+    {nombre: "Paul Tremblay", titulo: "Desaparicion en la roca del diablo", precio: 20000},
+    {nombre: "Paul Tremblay", titulo: "Una cabeza llena de fantasmas", precio: 20000},
+    {nombre: "Paul Tremblay", titulo: "La cancion del superviviente", precio: 15000},
+    {nombre: "Stephen Chbosky", titulo: "Amigo imaginario", precio: 40000},
+    {nombre: "Neil Gaiman", titulo: "Coraline", precio: 5000},
+  ]; 
+
+  let fantasia = [{nombre: "George R. R. Martin", titulo: "Fuego y sangre.", precio: 50000},
+    {nombre: "JRR Tolkien", titulo: "El señor de los anillos, la comunidad del anillo.", precio: 15000},
+    {nombre: "Stephen King", titulo: "Cuentos de hadas", precio: 25000},
+    {nombre: "JRR Tolkien", titulo: "El señor de los anillos, Las dos torres", precio: 15000},
+    {nombre: "JRR Tolkien", titulo: "El señor de los anillos, El retorno del rey", precio: 15000},
+    {nombre: "Neil Gaiman", titulo: "El oceano al final del camino", precio: 10000},
+    {nombre: "Liliana Badoc", titulo: "Los dias del venado", precio: 15000},
+    {nombre: "Liliana Badoc", titulo: "Los dias del fuego", precio: 15000},
+    {nombre: "Liliana Badoc", titulo: "Los dias de la sombra", precio: 15000},
+  ]; 
+
+  let cienciaFiccion = [{nombre: "Stephen King", titulo: "11/22/63", precio: 30000},
+    {nombre: "Frank Herbert", titulo: "Duna", precio: 10000},
+    {nombre: "George Orwell", titulo: "1984", precio: 5000},
+    {nombre: "George RR Martin", titulo: "Una cancion para Lya", precio: 10000},
+    {nombre: "George RR Martin", titulo: "Viajeros de la noche", precio: 10000},
+    {nombre: "Agustina Bazterrica", titulo: "Cadaver exiquisito", precio: 20000},
+    {nombre: "Margaret Atwood", titulo: "El cuento de la criada", precio: 30000},
+    {nombre: "George Orwell", titulo: "Rebelion en la granja", precio: 5000},
+    {nombre: "Margaret Atwood", titulo: "Oryx y Crake", precio: 20000},
+  ]; 
+
+   /* console.log(terror);
+   console.log(fantasia);
+   console.log(cienciaFiccion);
+    */
+
+
+
+   
+
+
+  
+
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector(".pedidos");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault(); 
+
+        
+        const datosPedido = {
+            nombre: form.nombre.value.trim(),
+            email: form.email.value.trim(),
+            telefono: form.telefono.value.trim(),
+            mensaje: form.mensaje.value.trim(),
+            
+        };
+
+        
+        let pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+        pedidos.push(datosPedido);
+        localStorage.setItem("pedidos", JSON.stringify(pedidos));
+
+        alert("Pedido guardado con éxito");
+
+        form.reset(); 
+    });
+});
+
+
+
+  
+  
+  
+
+  
